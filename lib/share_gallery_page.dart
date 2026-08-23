@@ -120,10 +120,7 @@ class _ShareGalleryPageState
 
     await Share.shareXFiles(
   files,
-  text:
-      'El Fadaly For Landscaping\n'
-      '${widget.name}\n'
-      'صور من معرض أعمال الشركة',
+
 );
     } catch (e) {
       if (!mounted) return;
