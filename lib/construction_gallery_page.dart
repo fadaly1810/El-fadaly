@@ -25,9 +25,9 @@ class ConstructionGalleryPage extends StatelessWidget {
 
       body: StreamBuilder<QuerySnapshot>(
         stream:
-            FirebaseFirestore.instance
-                .collection('installation_types')
-                .snapshots(),
+        FirebaseFirestore.instance
+            .collection('installation_types')
+            .snapshots(),
 
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
@@ -66,9 +66,9 @@ class ConstructionGalleryPage extends StatelessWidget {
               final String name = data['name']?.toString() ?? 'بدون اسم';
 
               final List<dynamic> images =
-                  data['images'] is List
-                      ? List<dynamic>.from(data['images'])
-                      : [];
+              data['images'] is List
+                  ? List<dynamic>.from(data['images'])
+                  : [];
 
               return Container(
                 margin: const EdgeInsets.only(bottom: 18),
@@ -162,20 +162,20 @@ class ConstructionGalleryPage extends StatelessWidget {
                               tooltip: 'مشاركة طريقة التركيب',
 
                               onPressed:
-                                  images.isEmpty
-                                      ? null
-                                      : () {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder:
-                                                (_) => ShareGalleryPage(
-                                                  name: name,
-                                                  images: images,
-                                                ),
-                                          ),
-                                        );
-                                      },
+                              images.isEmpty
+                                  ? null
+                                  : () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder:
+                                        (_) => ShareGalleryPage(
+                                      name: name,
+                                      images: images,
+                                    ),
+                                  ),
+                                );
+                              },
 
                               icon: const Icon(
                                 Icons.share_outlined,
@@ -200,11 +200,11 @@ class ConstructionGalleryPage extends StatelessWidget {
                         padding: const EdgeInsets.fromLTRB(15, 0, 15, 15),
 
                         gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 3,
-                              crossAxisSpacing: 8,
-                              mainAxisSpacing: 8,
-                            ),
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 3,
+                          crossAxisSpacing: 8,
+                          mainAxisSpacing: 8,
+                        ),
 
                         itemCount: images.length,
 
@@ -216,10 +216,10 @@ class ConstructionGalleryPage extends StatelessWidget {
                                 MaterialPageRoute(
                                   builder:
                                       (_) => FullScreenImagePage(
-                                        name: name,
-                                        images: images,
-                                        initialIndex: imgIndex,
-                                      ),
+                                    name: name,
+                                    images: images,
+                                    initialIndex: imgIndex,
+                                  ),
                                 ),
                               );
                             },
@@ -231,22 +231,23 @@ class ConstructionGalleryPage extends StatelessWidget {
                                 imageUrl: images[imgIndex].toString(),
 
                                 fit: BoxFit.cover,
+                                memCacheWidth: 400,
 
                                 placeholder:
                                     (context, url) => const Center(
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        color: Color(0xff168044),
-                                      ),
-                                    ),
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: Color(0xff168044),
+                                  ),
+                                ),
 
                                 errorWidget:
                                     (context, url, error) => const Center(
-                                      child: Icon(
-                                        Icons.broken_image,
-                                        color: Colors.red,
-                                      ),
-                                    ),
+                                  child: Icon(
+                                    Icons.broken_image,
+                                    color: Colors.red,
+                                  ),
+                                ),
                               ),
                             ),
                           );

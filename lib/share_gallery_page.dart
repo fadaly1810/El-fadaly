@@ -64,6 +64,8 @@ class _ShareGalleryPageState
   // ==========================================================
 
   Future<void> _shareSelectedImages() async {
+    if (isSharing) return;
+
     if (selectedImages.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -84,12 +86,12 @@ class _ShareGalleryPageState
       final List<XFile> files = [];
 
       final List<int> indexes =
-          selectedImages.toList()..sort();
+      selectedImages.toList()..sort();
 
       // تحميل الصور
       for (final index in indexes) {
         final String imageUrl =
-            widget.images[index].toString();
+        widget.images[index].toString();
 
         final response = await http.get(
           Uri.parse(imageUrl),
@@ -106,7 +108,7 @@ class _ShareGalleryPageState
           bytes,
           mimeType: 'image/jpeg',
           name:
-              'El_Fadaly_${index + 1}.jpg',
+          'El_Fadaly_${index + 1}.jpg',
         );
 
         files.add(file);
@@ -118,10 +120,12 @@ class _ShareGalleryPageState
         );
       }
 
-    await Share.shareXFiles(
-  files,
-
-);
+      await Share.shareXFiles(
+        files,
+        text:
+        'El Fadaly For Landscaping\n'
+            '${widget.name}',
+      );
     } catch (e) {
       if (!mounted) return;
 
@@ -151,11 +155,11 @@ class _ShareGalleryPageState
     final bool allSelected =
         selectedImages.length ==
             widget.images.length &&
-        widget.images.isNotEmpty;
+            widget.images.isNotEmpty;
 
     return Scaffold(
       backgroundColor:
-          const Color(0xffF6F8F6),
+      const Color(0xffF6F8F6),
 
       // ======================================================
       // APP BAR
@@ -163,7 +167,7 @@ class _ShareGalleryPageState
 
       appBar: AppBar(
         backgroundColor:
-            const Color(0xff168044),
+        const Color(0xff168044),
 
         foregroundColor: Colors.white,
 
@@ -171,21 +175,21 @@ class _ShareGalleryPageState
 
         title: Column(
           children: [
-            Text(
-              widget.name,
-              style: GoogleFonts.cairo(
-                fontWeight: FontWeight.bold,
-                fontSize: 17,
-              ),
-            ),
+          Text(
+          widget.name,
+          style: GoogleFonts.cairo(
+            fontWeight: FontWeight.bold,
+            fontSize: 17,
+          ),
+        ),
 
-            Text(
-              '${selectedImages.length} صورة محددة',
-              style: const TextStyle(
-                fontSize: 11,
-                color: Colors.white70,
-              ),
-            ),
+        Text(
+          '${selectedImages.length} صورة محددة',
+          style: GoogleFonts.cairo(
+          fontSize: 11,
+          color: Colors.white70,
+          ),
+          ),
           ],
         ),
 
@@ -216,7 +220,7 @@ class _ShareGalleryPageState
           Container(
             width: double.infinity,
             padding:
-                const EdgeInsets.all(15),
+            const EdgeInsets.all(15),
 
             color: Colors.white,
 
@@ -237,7 +241,7 @@ class _ShareGalleryPageState
                   child: const Icon(
                     Icons.photo_library_outlined,
                     color:
-                        Color(0xff168044),
+                    Color(0xff168044),
                   ),
                 ),
 
@@ -246,15 +250,15 @@ class _ShareGalleryPageState
                 Expanded(
                   child: Column(
                     crossAxisAlignment:
-                        CrossAxisAlignment.start,
+                    CrossAxisAlignment.start,
                     children: [
 
                       Text(
                         'صور المشروع',
                         style:
-                            GoogleFonts.cairo(
+                        GoogleFonts.cairo(
                           fontWeight:
-                              FontWeight.bold,
+                          FontWeight.bold,
                           fontSize: 16,
                         ),
                       ),
@@ -262,7 +266,7 @@ class _ShareGalleryPageState
                       Text(
                         '${widget.images.length} صورة متاحة',
                         style:
-                            GoogleFonts.cairo(
+                        GoogleFonts.cairo(
                           fontSize: 12,
                           color: Colors.grey,
                         ),
@@ -278,13 +282,13 @@ class _ShareGalleryPageState
                         ? 'إلغاء الكل'
                         : 'تحديد الكل',
                     style:
-                        GoogleFonts.cairo(
+                    GoogleFonts.cairo(
                       color:
-                          const Color(
+                      const Color(
                         0xff168044,
                       ),
                       fontWeight:
-                          FontWeight.bold,
+                      FontWeight.bold,
                     ),
                   ),
                 ),
@@ -299,10 +303,10 @@ class _ShareGalleryPageState
           Expanded(
             child: GridView.builder(
               padding:
-                  const EdgeInsets.all(12),
+              const EdgeInsets.all(12),
 
               gridDelegate:
-                  const SliverGridDelegateWithFixedCrossAxisCount(
+              const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 crossAxisSpacing: 10,
                 mainAxisSpacing: 10,
@@ -310,14 +314,14 @@ class _ShareGalleryPageState
               ),
 
               itemCount:
-                  widget.images.length,
+              widget.images.length,
 
               itemBuilder:
                   (context, index) {
 
                 final bool selected =
-                    selectedImages
-                        .contains(index);
+                selectedImages
+                    .contains(index);
 
                 return GestureDetector(
                   onTap: () =>
@@ -333,26 +337,27 @@ class _ShareGalleryPageState
                       Positioned.fill(
                         child: ClipRRect(
                           borderRadius:
-                              BorderRadius.circular(
+                          BorderRadius.circular(
                             18,
                           ),
 
                           child:
-                              CachedNetworkImage(
+                          CachedNetworkImage(
                             imageUrl:
-                                widget.images[
-                                  index
-                                ].toString(),
+                            widget.images[
+                            index
+                            ].toString(),
 
                             fit: BoxFit.cover,
+                            memCacheWidth: 500,
 
                             placeholder:
                                 (context, url) =>
-                                    const Center(
+                            const Center(
                               child:
-                                  CircularProgressIndicator(
+                              CircularProgressIndicator(
                                 color:
-                                    Color(
+                                Color(
                                   0xff168044,
                                 ),
                               ),
@@ -360,17 +365,17 @@ class _ShareGalleryPageState
 
                             errorWidget:
                                 (
-                              context,
-                              url,
-                              error,
-                            ) =>
-                                    const Center(
+                                context,
+                                url,
+                                error,
+                                ) =>
+                            const Center(
                               child: Icon(
                                 Icons
                                     .broken_image,
                                 size: 40,
                                 color:
-                                    Colors.red,
+                                Colors.red,
                               ),
                             ),
                           ),
@@ -385,20 +390,20 @@ class _ShareGalleryPageState
                         Positioned.fill(
                           child: Container(
                             decoration:
-                                BoxDecoration(
+                            BoxDecoration(
                               color: const Color(
                                 0xff168044,
                               ).withOpacity(.35),
 
                               borderRadius:
-                                  BorderRadius
-                                      .circular(
+                              BorderRadius
+                                  .circular(
                                 18,
                               ),
 
                               border: Border.all(
                                 color:
-                                    Colors.white,
+                                Colors.white,
                                 width: 3,
                               ),
                             ),
@@ -418,20 +423,20 @@ class _ShareGalleryPageState
                           height: 32,
 
                           decoration:
-                              BoxDecoration(
+                          BoxDecoration(
                             color: selected
                                 ? const Color(
-                                    0xff168044,
-                                  )
+                              0xff168044,
+                            )
                                 : Colors.black
-                                    .withOpacity(
-                                    .45,
-                                  ),
+                                .withOpacity(
+                              .45,
+                            ),
                             shape:
-                                BoxShape.circle,
+                            BoxShape.circle,
                             border: Border.all(
                               color:
-                                  Colors.white,
+                              Colors.white,
                             ),
                           ),
 
@@ -439,9 +444,9 @@ class _ShareGalleryPageState
                             selected
                                 ? Icons.check
                                 : Icons
-                                    .add,
+                                .add,
                             color:
-                                Colors.white,
+                            Colors.white,
                             size: 20,
                           ),
                         ),
@@ -457,21 +462,21 @@ class _ShareGalleryPageState
 
                         child: Container(
                           padding:
-                              const EdgeInsets
-                                  .symmetric(
+                          const EdgeInsets
+                              .symmetric(
                             horizontal: 9,
                             vertical: 4,
                           ),
 
                           decoration:
-                              BoxDecoration(
+                          BoxDecoration(
                             color: Colors.black
                                 .withOpacity(
                               .55,
                             ),
                             borderRadius:
-                                BorderRadius
-                                    .circular(
+                            BorderRadius
+                                .circular(
                               20,
                             ),
                           ),
@@ -479,11 +484,11 @@ class _ShareGalleryPageState
                           child: Text(
                             '${index + 1}',
                             style:
-                                const TextStyle(
+                            const TextStyle(
                               color:
-                                  Colors.white,
+                              Colors.white,
                               fontWeight:
-                                  FontWeight.bold,
+                              FontWeight.bold,
                               fontSize: 12,
                             ),
                           ),
@@ -503,10 +508,10 @@ class _ShareGalleryPageState
       // ========================================================
 
       bottomNavigationBar:
-          SafeArea(
+      SafeArea(
         child: Container(
           padding:
-              const EdgeInsets.fromLTRB(
+          const EdgeInsets.fromLTRB(
             15,
             10,
             15,
@@ -520,24 +525,24 @@ class _ShareGalleryPageState
 
             child: ElevatedButton.icon(
               onPressed:
-                  isSharing
-                      ? null
-                      : _shareSelectedImages,
+              isSharing
+                  ? null
+                  : _shareSelectedImages,
 
               style:
-                  ElevatedButton.styleFrom(
+              ElevatedButton.styleFrom(
                 backgroundColor:
-                    const Color(
+                const Color(
                   0xff168044,
                 ),
 
                 foregroundColor:
-                    Colors.white,
+                Colors.white,
 
                 shape:
-                    RoundedRectangleBorder(
+                RoundedRectangleBorder(
                   borderRadius:
-                      BorderRadius.circular(
+                  BorderRadius.circular(
                     16,
                   ),
                 ),
@@ -545,30 +550,30 @@ class _ShareGalleryPageState
 
               icon: isSharing
                   ? const SizedBox(
-                      width: 20,
-                      height: 20,
-                      child:
-                          CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color:
-                            Colors.white,
-                      ),
-                    )
+                width: 20,
+                height: 20,
+                child:
+                CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color:
+                  Colors.white,
+                ),
+              )
                   : const Icon(
-                      Icons.share_outlined,
-                    ),
+                Icons.share_outlined,
+              ),
 
               label: Text(
                 isSharing
                     ? 'جاري تجهيز الصور...'
                     : selectedImages.isEmpty
-                        ? 'اختر صور للمشاركة'
-                        : 'مشاركة ${selectedImages.length} صورة',
+                    ? 'اختر صور للمشاركة'
+                    : 'مشاركة ${selectedImages.length} صورة',
 
                 style:
-                    GoogleFonts.cairo(
+                GoogleFonts.cairo(
                   fontWeight:
-                      FontWeight.bold,
+                  FontWeight.bold,
                   fontSize: 15,
                 ),
               ),

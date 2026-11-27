@@ -60,7 +60,7 @@ class _FullScreenImagePageState
 
     try {
       final String imageUrl =
-          widget.images[currentIndex].toString();
+      widget.images[currentIndex].toString();
 
       // تحميل الصورة
       final response = await http.get(
@@ -77,7 +77,7 @@ class _FullScreenImagePageState
         bytes,
         mimeType: 'image/jpeg',
         name:
-            'El_Fadaly_${currentIndex + 1}.jpg',
+        'El_Fadaly_${currentIndex + 1}.jpg',
       );
 
       // ========================================================
@@ -87,7 +87,7 @@ class _FullScreenImagePageState
       await Share.shareXFiles(
         [imageFile],
         text:
-            'El Fadaly For Landscaping\n'
+        'El Fadaly For Landscaping\n'
             '${widget.name}\n'
             'صورة من معرض أعمال الشركة',
       );
@@ -166,25 +166,25 @@ class _FullScreenImagePageState
             tooltip: 'مشاركة الصورة',
 
             onPressed:
-                isSharing
-                    ? null
-                    : _shareCurrentImage,
+            isSharing
+                ? null
+                : _shareCurrentImage,
 
             icon: isSharing
                 ? const SizedBox(
-                    width: 21,
-                    height: 21,
+              width: 21,
+              height: 21,
 
-                    child:
-                        CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: Colors.white,
-                    ),
-                  )
+              child:
+              CircularProgressIndicator(
+                strokeWidth: 2,
+                color: Colors.white,
+              ),
+            )
                 : const Icon(
-                    Icons.share_outlined,
-                    color: Colors.white,
-                  ),
+              Icons.share_outlined,
+              color: Colors.white,
+            ),
           ),
 
           const SizedBox(width: 5),
@@ -210,10 +210,17 @@ class _FullScreenImagePageState
             },
 
             scrollPhysics:
-                const BouncingScrollPhysics(),
+            const BouncingScrollPhysics(),
+
+            loadingBuilder: (context, event) => const Center(
+              child: CircularProgressIndicator(
+                color: Colors.white,
+                strokeWidth: 2,
+              ),
+            ),
 
             backgroundDecoration:
-                const BoxDecoration(
+            const BoxDecoration(
               color: Colors.black,
             ),
 
@@ -223,80 +230,30 @@ class _FullScreenImagePageState
                   widget.images[index].toString(),
                 ),
 
+                errorBuilder: (context, error, stackTrace) =>
+                const Center(
+                  child: Icon(
+                    Icons.broken_image_outlined,
+                    color: Colors.white54,
+                    size: 60,
+                  ),
+                ),
+
                 minScale:
-                    PhotoViewComputedScale.contained,
+                PhotoViewComputedScale.contained,
 
                 maxScale:
-                    PhotoViewComputedScale.covered * 3,
+                PhotoViewComputedScale.covered * 3,
 
                 heroAttributes:
-                    PhotoViewHeroAttributes(
+                PhotoViewHeroAttributes(
                   tag:
-                      '${widget.name}_$index',
+                  '${widget.name}_$index',
                 ),
               );
             },
           ),
 
-          // ======================================================
-          // BOTTOM COUNTER
-          // ======================================================
-
-          Positioned(
-            bottom: 25,
-            left: 0,
-            right: 0,
-
-            child: Center(
-              child: Container(
-                padding:
-                    const EdgeInsets.symmetric(
-                  horizontal: 18,
-                  vertical: 9,
-                ),
-
-                decoration: BoxDecoration(
-                  color:
-                      Colors.black.withOpacity(.65),
-
-                  borderRadius:
-                      BorderRadius.circular(30),
-
-                  border: Border.all(
-                    color:
-                        Colors.white.withOpacity(.15),
-                  ),
-                ),
-
-                child: Row(
-                  mainAxisSize:
-                      MainAxisSize.min,
-
-                  children: [
-
-                    const Icon(
-                      Icons.photo_library_outlined,
-                      color: Colors.white70,
-                      size: 18,
-                    ),
-
-                    const SizedBox(width: 8),
-
-                    Text(
-                      '${currentIndex + 1} / ${widget.images.length}',
-
-                      style:
-                          const TextStyle(
-                        color: Colors.white,
-                        fontWeight:
-                            FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
         ],
       ),
     );

@@ -86,6 +86,7 @@ class LocationsGalleryPage extends StatelessWidget {
 
           final locations = snapshot.data!.docs;
 
+
           // ======================================================
           // PROJECTS LIST
           // ======================================================
@@ -100,19 +101,19 @@ class LocationsGalleryPage extends StatelessWidget {
               // --------------------------------------------------
 
               final data =
-                  locations[index].data()
-                      as Map<String, dynamic>;
+              locations[index].data()
+              as Map<String, dynamic>;
 
               final String name =
                   data['name']?.toString() ??
                       'بدون اسم';
 
               final List<dynamic> images =
-                  data['images'] is List
-                      ? List<dynamic>.from(
-                          data['images'],
-                        )
-                      : [];
+              data['images'] is List
+                  ? List<dynamic>.from(
+                data['images'],
+              )
+                  : [];
 
               // ==================================================
               // PROJECT CARD
@@ -120,18 +121,18 @@ class LocationsGalleryPage extends StatelessWidget {
 
               return Container(
                 margin:
-                    const EdgeInsets.only(bottom: 18),
+                const EdgeInsets.only(bottom: 18),
 
                 decoration: BoxDecoration(
                   color: Colors.white,
 
                   borderRadius:
-                      BorderRadius.circular(20),
+                  BorderRadius.circular(20),
 
                   boxShadow: [
                     BoxShadow(
                       color:
-                          Colors.black.withOpacity(.07),
+                      Colors.black.withOpacity(.07),
                       blurRadius: 14,
                       offset: const Offset(0, 5),
                     ),
@@ -146,7 +147,7 @@ class LocationsGalleryPage extends StatelessWidget {
 
                     Padding(
                       padding:
-                          const EdgeInsets.all(15),
+                      const EdgeInsets.all(15),
 
                       child: Row(
                         children: [
@@ -159,19 +160,19 @@ class LocationsGalleryPage extends StatelessWidget {
                             height: 48,
 
                             decoration:
-                                BoxDecoration(
+                            BoxDecoration(
                               color: const Color(
                                 0xff146C94,
                               ).withOpacity(.10),
 
                               shape:
-                                  BoxShape.circle,
+                              BoxShape.circle,
                             ),
 
                             child: const Icon(
                               Icons.location_on,
                               color:
-                                  Color(0xff146C94),
+                              Color(0xff146C94),
                             ),
                           ),
 
@@ -184,8 +185,8 @@ class LocationsGalleryPage extends StatelessWidget {
                           Expanded(
                             child: Column(
                               crossAxisAlignment:
-                                  CrossAxisAlignment
-                                      .start,
+                              CrossAxisAlignment
+                                  .start,
 
                               children: [
                                 Text(
@@ -194,16 +195,16 @@ class LocationsGalleryPage extends StatelessWidget {
                                   maxLines: 2,
 
                                   overflow:
-                                      TextOverflow
-                                          .ellipsis,
+                                  TextOverflow
+                                      .ellipsis,
 
                                   style:
-                                      GoogleFonts
-                                          .cairo(
+                                  GoogleFonts
+                                      .cairo(
                                     fontSize: 18,
                                     fontWeight:
-                                        FontWeight
-                                            .bold,
+                                    FontWeight
+                                        .bold,
                                   ),
                                 ),
 
@@ -215,11 +216,11 @@ class LocationsGalleryPage extends StatelessWidget {
                                   '${images.length} صورة',
 
                                   style:
-                                      GoogleFonts
-                                          .cairo(
+                                  GoogleFonts
+                                      .cairo(
                                     fontSize: 11,
                                     color:
-                                        Colors.grey,
+                                    Colors.grey,
                                   ),
                                 ),
                               ],
@@ -232,45 +233,45 @@ class LocationsGalleryPage extends StatelessWidget {
 
                           Container(
                             decoration:
-                                BoxDecoration(
+                            BoxDecoration(
                               color: const Color(
                                 0xff168044,
                               ).withOpacity(.10),
 
                               shape:
-                                  BoxShape.circle,
+                              BoxShape.circle,
                             ),
 
                             child: IconButton(
                               tooltip:
-                                  'مشاركة المشروع',
+                              'مشاركة المشروع',
 
                               onPressed:
-                                  images.isEmpty
-                                      ? null
-                                      : () {
-                                          Navigator
-                                              .push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder:
-                                                  (_) =>
-                                                      ShareGalleryPage(
-                                                name:
-                                                    name,
-                                                images:
-                                                    images,
-                                              ),
-                                            ),
-                                          );
-                                        },
+                              images.isEmpty
+                                  ? null
+                                  : () {
+                                Navigator
+                                    .push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder:
+                                        (_) =>
+                                        ShareGalleryPage(
+                                          name:
+                                          name,
+                                          images:
+                                          images,
+                                        ),
+                                  ),
+                                );
+                              },
 
                               icon: const Icon(
                                 Icons
                                     .share_outlined,
 
                                 color:
-                                    Color(
+                                Color(
                                   0xff168044,
                                 ),
                               ),
@@ -289,10 +290,10 @@ class LocationsGalleryPage extends StatelessWidget {
                         shrinkWrap: true,
 
                         physics:
-                            const NeverScrollableScrollPhysics(),
+                        const NeverScrollableScrollPhysics(),
 
                         padding:
-                            const EdgeInsets.fromLTRB(
+                        const EdgeInsets.fromLTRB(
                           15,
                           0,
                           15,
@@ -300,14 +301,14 @@ class LocationsGalleryPage extends StatelessWidget {
                         ),
 
                         gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
+                        const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 3,
                           crossAxisSpacing: 8,
                           mainAxisSpacing: 8,
                         ),
 
                         itemCount:
-                            images.length,
+                        images.length,
 
                         itemBuilder:
                             (context, imgIndex) {
@@ -318,39 +319,40 @@ class LocationsGalleryPage extends StatelessWidget {
                                 MaterialPageRoute(
                                   builder: (_) =>
                                       FullScreenImagePage(
-                                    name: name,
-                                    images: images,
-                                    initialIndex:
+                                        name: name,
+                                        images: images,
+                                        initialIndex:
                                         imgIndex,
-                                  ),
+                                      ),
                                 ),
                               );
                             },
 
                             child: ClipRRect(
                               borderRadius:
-                                  BorderRadius
-                                      .circular(12),
+                              BorderRadius
+                                  .circular(12),
 
                               child:
-                                  CachedNetworkImage(
+                              CachedNetworkImage(
                                 imageUrl:
-                                    images[imgIndex]
-                                        .toString(),
+                                images[imgIndex]
+                                    .toString(),
 
                                 fit: BoxFit.cover,
+                                memCacheWidth: 400,
 
                                 placeholder:
                                     (
-                                  context,
-                                  url,
-                                ) =>
-                                        const Center(
+                                    context,
+                                    url,
+                                    ) =>
+                                const Center(
                                   child:
-                                      CircularProgressIndicator(
+                                  CircularProgressIndicator(
                                     strokeWidth: 2,
                                     color:
-                                        Color(
+                                    Color(
                                       0xff168044,
                                     ),
                                   ),
@@ -358,16 +360,16 @@ class LocationsGalleryPage extends StatelessWidget {
 
                                 errorWidget:
                                     (
-                                  context,
-                                  url,
-                                  error,
-                                ) =>
-                                        const Center(
+                                    context,
+                                    url,
+                                    error,
+                                    ) =>
+                                const Center(
                                   child: Icon(
                                     Icons
                                         .broken_image,
                                     color:
-                                        Colors.red,
+                                    Colors.red,
                                   ),
                                 ),
                               ),
@@ -383,7 +385,7 @@ class LocationsGalleryPage extends StatelessWidget {
                     if (images.isEmpty)
                       Padding(
                         padding:
-                            const EdgeInsets.all(
+                        const EdgeInsets.all(
                           20,
                         ),
 
@@ -394,7 +396,7 @@ class LocationsGalleryPage extends StatelessWidget {
                                   .image_not_supported_outlined,
                               size: 40,
                               color:
-                                  Colors.grey.shade400,
+                              Colors.grey.shade400,
                             ),
 
                             const SizedBox(
@@ -405,9 +407,9 @@ class LocationsGalleryPage extends StatelessWidget {
                               'لا توجد صور لهذا المشروع',
 
                               style:
-                                  GoogleFonts.cairo(
+                              GoogleFonts.cairo(
                                 color:
-                                    Colors.grey,
+                                Colors.grey,
                                 fontSize: 13,
                               ),
                             ),

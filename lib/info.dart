@@ -6,12 +6,12 @@ import 'package:google_fonts/google_fonts.dart';
 class Info extends StatelessWidget {
   const Info({super.key});
 
-  static const Color green = Color(0xff168044);
+  static const Color green = Color(0xff0B1F3A);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xffF6F8F6),
+      backgroundColor: const Color(0xffF7F5F0),
 
       appBar: AppBar(
         backgroundColor: green,
@@ -38,12 +38,12 @@ class Info extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius:
-                    BorderRadius.circular(25),
+                BorderRadius.circular(25),
 
                 boxShadow: [
                   BoxShadow(
                     color:
-                        Colors.black.withOpacity(.07),
+                    Colors.black.withOpacity(.07),
                     blurRadius: 15,
                     offset: const Offset(0, 6),
                   ),
@@ -96,6 +96,17 @@ class Info extends StatelessWidget {
                     ),
                   ),
 
+                  const SizedBox(height: 14),
+
+                  Container(
+                    width: 60,
+                    height: 3,
+                    decoration: BoxDecoration(
+                      color: const Color(0xffC9A45C),
+                      borderRadius: BorderRadius.circular(3),
+                    ),
+                  ),
+
                   const SizedBox(height: 20),
 
                   _InfoTile(
@@ -103,7 +114,7 @@ class Info extends StatelessWidget {
                     color: Colors.red,
                     title: 'العنوان',
                     value:
-                        'الشيخ زايد - محور المهندس شريف إسماعيل',
+                    'الشيخ زايد - محور المهندس شريف إسماعيل',
                   ),
 
                   const SizedBox(height: 10),
@@ -119,6 +130,20 @@ class Info extends StatelessWidget {
             ),
 
             const SizedBox(height: 18),
+
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10, right: 4),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  'أرقام التواصل',
+                  style: GoogleFonts.cairo(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
 
             _PhoneCard(
               name: 'م/ شعبان محمد',
@@ -215,7 +240,7 @@ class _InfoTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.grey.shade50,
         borderRadius:
-            BorderRadius.circular(15),
+        BorderRadius.circular(15),
       ),
 
       child: Row(
@@ -232,18 +257,18 @@ class _InfoTile extends StatelessWidget {
           Expanded(
             child: Column(
               crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              CrossAxisAlignment.start,
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
+                  style: GoogleFonts.cairo(
                     fontSize: 12,
                     color: Colors.grey,
                   ),
                 ),
                 Text(
                   value,
-                  style: const TextStyle(
+                  style: GoogleFonts.cairo(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
                   ),
@@ -272,16 +297,16 @@ class _PhoneCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin:
-          const EdgeInsets.only(bottom: 10),
+      const EdgeInsets.only(bottom: 10),
 
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius:
-            BorderRadius.circular(18),
+        BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
             color:
-                Colors.black.withOpacity(.05),
+            Colors.black.withOpacity(.05),
             blurRadius: 10,
           ),
         ],
@@ -295,25 +320,34 @@ class _PhoneCard extends StatelessWidget {
 
           decoration: BoxDecoration(
             color: const Color(
-              0xff168044,
+              0xff0B1F3A,
             ).withOpacity(.10),
             shape: BoxShape.circle,
           ),
 
           child: const Icon(
             Icons.person,
-            color: Color(0xff168044),
+            color: Color(0xff0B1F3A),
           ),
         ),
 
         title: Text(
           name,
-          style: const TextStyle(
+          style: GoogleFonts.cairo(
             fontWeight: FontWeight.bold,
           ),
         ),
 
-        subtitle: Text(phone),
+        subtitle: Directionality(
+          textDirection: TextDirection.ltr,
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              phone,
+              style: GoogleFonts.lato(),
+            ),
+          ),
+        ),
 
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
@@ -352,7 +386,8 @@ class _PhoneCard extends StatelessWidget {
 
   static Future<void> _whatsapp(String phone) async {
 
-    final number = '20${phone.substring(1)}';
+    final number =
+    phone.startsWith('0') ? '20${phone.substring(1)}' : phone;
 
     final uri = Uri.parse(
       'https://wa.me/$number',
@@ -395,11 +430,11 @@ class _ActionCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius:
-              BorderRadius.circular(18),
+          BorderRadius.circular(18),
           boxShadow: [
             BoxShadow(
               color:
-                  Colors.black.withOpacity(.05),
+              Colors.black.withOpacity(.05),
               blurRadius: 10,
             ),
           ],
@@ -419,17 +454,18 @@ class _ActionCard extends StatelessWidget {
             Expanded(
               child: Column(
                 crossAxisAlignment:
-                    CrossAxisAlignment.start,
+                CrossAxisAlignment.start,
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(
+                    style: GoogleFonts.cairo(
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   Text(
                     subtitle,
-                    style: const TextStyle(
+                    textDirection: TextDirection.ltr,
+                    style: GoogleFonts.lato(
                       fontSize: 12,
                       color: Colors.grey,
                     ),
@@ -439,7 +475,7 @@ class _ActionCard extends StatelessWidget {
             ),
 
             const Icon(
-              Icons.arrow_forward_ios,
+              Icons.arrow_back_ios_new,
               size: 16,
               color: Colors.grey,
             ),

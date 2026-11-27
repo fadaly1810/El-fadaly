@@ -3,7 +3,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import 'main.dart';
 import 'full_screen_image_page.dart';
 
 class MarbleGalleryPage extends StatelessWidget {
@@ -36,11 +35,15 @@ class MarbleGalleryPage extends StatelessWidget {
           }
 
           if (snapshot.hasError) {
-            return const Center(child: Text('حدث خطأ في تحميل البيانات'));
+            return Center(
+              child: Text('حدث خطأ في تحميل البيانات', style: GoogleFonts.cairo()),
+            );
           }
 
           if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
-            return const Center(child: Text('لا توجد خامات حتى الآن'));
+            return Center(
+              child: Text('لا توجد خامات حتى الآن', style: GoogleFonts.cairo()),
+            );
           }
 
           final marbles = snapshot.data!.docs;
@@ -63,12 +66,12 @@ class MarbleGalleryPage extends StatelessWidget {
               final String name = data['name']?.toString() ?? 'بدون اسم';
 
               final List<dynamic> images =
-                  data['images'] is List
-                      ? List<dynamic>.from(data['images'])
-                      : [];
+              data['images'] is List
+                  ? List<dynamic>.from(data['images'])
+                  : [];
 
               final String? imageUrl =
-                  images.isNotEmpty ? images.first.toString() : null;
+              images.isNotEmpty ? images.first.toString() : null;
 
               return GestureDetector(
                 onTap: () {
@@ -79,10 +82,10 @@ class MarbleGalleryPage extends StatelessWidget {
                     MaterialPageRoute(
                       builder:
                           (_) => FullScreenImagePage(
-                            name: name,
-                            images: images,
-                            initialIndex: 0,
-                          ),
+                        name: name,
+                        images: images,
+                        initialIndex: 0,
+                      ),
                     ),
                   );
                 },
@@ -107,36 +110,37 @@ class MarbleGalleryPage extends StatelessWidget {
                       children: [
                         Expanded(
                           child:
-                              imageUrl == null
-                                  ? Container(
-                                    color: Colors.grey.shade200,
-                                    child: const Icon(
-                                      Icons.image_not_supported,
-                                      size: 45,
-                                      color: Colors.grey,
-                                    ),
-                                  )
-                                  : CachedNetworkImage(
-                                    imageUrl: imageUrl,
-                                    width: double.infinity,
-                                    fit: BoxFit.cover,
+                          imageUrl == null
+                              ? Container(
+                            color: Colors.grey.shade200,
+                            child: const Icon(
+                              Icons.image_not_supported,
+                              size: 45,
+                              color: Colors.grey,
+                            ),
+                          )
+                              : CachedNetworkImage(
+                            imageUrl: imageUrl,
+                            width: double.infinity,
+                            fit: BoxFit.cover,
+                            memCacheWidth: 500,
 
-                                    placeholder:
-                                        (context, url) => const Center(
-                                          child: CircularProgressIndicator(
-                                            color: Color(0xff168044),
-                                          ),
-                                        ),
+                            placeholder:
+                                (context, url) => const Center(
+                              child: CircularProgressIndicator(
+                                color: Color(0xff168044),
+                              ),
+                            ),
 
-                                    errorWidget:
-                                        (context, url, error) => const Center(
-                                          child: Icon(
-                                            Icons.broken_image,
-                                            color: Colors.red,
-                                            size: 40,
-                                          ),
-                                        ),
-                                  ),
+                            errorWidget:
+                                (context, url, error) => const Center(
+                              child: Icon(
+                                Icons.broken_image,
+                                color: Colors.red,
+                                size: 40,
+                              ),
+                            ),
+                          ),
                         ),
 
                         Padding(
