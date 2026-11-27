@@ -7,6 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'construction_gallery_page.dart';
+import 'contact_page.dart';
 import 'firebase_options.dart';
 import 'full_screen_image_page.dart';
 import 'info.dart';
@@ -192,14 +193,14 @@ class _Hero extends StatelessWidget {
           'assets/logo.jpg',
           fit: BoxFit.cover,
           errorBuilder: (_, __, ___) =>
-          const Icon(Icons.business, size: 55, color: kNavy),
+              const Icon(Icons.business, size: 55, color: kNavy),
         ),
       ),
     );
 
     final text = Column(
       crossAxisAlignment:
-      wide ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+          wide ? CrossAxisAlignment.start : CrossAxisAlignment.center,
       children: [
         Text(
           kCompanyEn.toUpperCase(),
@@ -278,15 +279,15 @@ class _Hero extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(20, wide ? 56 : 36, 20, wide ? 64 : 44),
           child: wide
               ? Row(
-            children: [
-              logo,
-              const SizedBox(width: 40),
-              Expanded(child: text),
-            ],
-          )
+                  children: [
+                    logo,
+                    const SizedBox(width: 40),
+                    Expanded(child: text),
+                  ],
+                )
               : Column(
-            children: [logo, const SizedBox(height: 22), text],
-          ),
+                  children: [logo, const SizedBox(height: 22), text],
+                ),
         ),
       ),
     );
@@ -316,7 +317,7 @@ class _CtaButton extends StatelessWidget {
       label,
       style: GoogleFonts.cairo(fontSize: 16, fontWeight: FontWeight.bold),
     );
-    final iconWidget = FaIcon(icon, size: 18);
+    final iconWidget = FaIcon(icon, size: 18, color: filled ? kNavy : kGold);
 
     if (filled) {
       return ElevatedButton.icon(
@@ -486,17 +487,17 @@ class _FactRow extends StatelessWidget {
 }
 
 BoxDecoration _cardDecoration() => BoxDecoration(
-  color: Colors.white,
-  borderRadius: BorderRadius.circular(20),
-  border: Border.all(color: kGold.withOpacity(.25)),
-  boxShadow: [
-    BoxShadow(
-      color: Colors.black.withOpacity(.06),
-      blurRadius: 16,
-      offset: const Offset(0, 6),
-    ),
-  ],
-);
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(20),
+      border: Border.all(color: kGold.withOpacity(.25)),
+      boxShadow: [
+        BoxShadow(
+          color: Colors.black.withOpacity(.06),
+          blurRadius: 16,
+          offset: const Offset(0, 6),
+        ),
+      ],
+    );
 
 // ==================================================================
 // SERVICES
@@ -638,7 +639,7 @@ class _FeaturedWork extends StatelessWidget {
           final data = doc.data() as Map<String, dynamic>;
           final name = data['name']?.toString() ?? 'بدون اسم';
           final images =
-          data['images'] is List ? List<dynamic>.from(data['images']) : [];
+              data['images'] is List ? List<dynamic>.from(data['images']) : [];
           if (images.isEmpty) continue;
           items.add(_Featured(name, images.map((e) => e.toString()).toList()));
           if (items.length >= 8) break;
@@ -802,7 +803,7 @@ class _CallBanner extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             TextButton(
-              onPressed: () => _open(context, const Info()),
+              onPressed: () => _open(context, const ContactPage()),
               child: Text(
                 'كل أرقام التواصل والعنوان',
                 style: GoogleFonts.cairo(

@@ -38,12 +38,12 @@ class Info extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius:
-                BorderRadius.circular(25),
+                    BorderRadius.circular(25),
 
                 boxShadow: [
                   BoxShadow(
                     color:
-                    Colors.black.withOpacity(.07),
+                        Colors.black.withOpacity(.07),
                     blurRadius: 15,
                     offset: const Offset(0, 6),
                   ),
@@ -114,7 +114,7 @@ class Info extends StatelessWidget {
                     color: Colors.red,
                     title: 'العنوان',
                     value:
-                    'الشيخ زايد - محور المهندس شريف إسماعيل',
+                        'الشيخ زايد - محور المهندس شريف إسماعيل',
                   ),
 
                   const SizedBox(height: 10),
@@ -240,7 +240,7 @@ class _InfoTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.grey.shade50,
         borderRadius:
-        BorderRadius.circular(15),
+            BorderRadius.circular(15),
       ),
 
       child: Row(
@@ -257,7 +257,7 @@ class _InfoTile extends StatelessWidget {
           Expanded(
             child: Column(
               crossAxisAlignment:
-              CrossAxisAlignment.start,
+                  CrossAxisAlignment.start,
               children: [
                 Text(
                   title,
@@ -297,16 +297,16 @@ class _PhoneCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin:
-      const EdgeInsets.only(bottom: 10),
+          const EdgeInsets.only(bottom: 10),
 
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius:
-        BorderRadius.circular(18),
+            BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
             color:
-            Colors.black.withOpacity(.05),
+                Colors.black.withOpacity(.05),
             blurRadius: 10,
           ),
         ],
@@ -387,7 +387,7 @@ class _PhoneCard extends StatelessWidget {
   static Future<void> _whatsapp(String phone) async {
 
     final number =
-    phone.startsWith('0') ? '20${phone.substring(1)}' : phone;
+        phone.startsWith('0') ? '20${phone.substring(1)}' : phone;
 
     final uri = Uri.parse(
       'https://wa.me/$number',
@@ -430,11 +430,11 @@ class _ActionCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius:
-          BorderRadius.circular(18),
+              BorderRadius.circular(18),
           boxShadow: [
             BoxShadow(
               color:
-              Colors.black.withOpacity(.05),
+                  Colors.black.withOpacity(.05),
               blurRadius: 10,
             ),
           ],
@@ -454,7 +454,7 @@ class _ActionCard extends StatelessWidget {
             Expanded(
               child: Column(
                 crossAxisAlignment:
-                CrossAxisAlignment.start,
+                    CrossAxisAlignment.start,
                 children: [
                   Text(
                     title,
